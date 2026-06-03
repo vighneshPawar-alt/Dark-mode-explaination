@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Dark Mode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="popup__header">
+      <div class="popup__icon" aria-hidden="true">🌙</div>
+      <div>
+        <h1 class="popup__title">Auto Dark Mode</h1>
+        <p class="popup__subtitle">Readable dark theme for any site</p>
+      </div>
+    </header>
+
+    <div class="popup__toggle-row">
+      <label class="toggle" for="darkModeToggle">
+        <span class="toggle__label">Dark Mode</span>
+        <input type="checkbox" id="darkModeToggle" class="toggle__input" />
+        <span class="toggle__track" aria-hidden="true">
+          <span class="toggle__thumb"></span>
+        </span>
+      </label>
+      <span id="statusText" class="popup__status">Off</span>
+    </div>
+
+    <p class="popup__hint">
+      Works on dynamic sites like YouTube and Google. Reload the tab if a page was open before install.
+    </p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

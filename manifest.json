@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Dark Mode",
+  "version": "1.0.0",
+  "description": "Convert any website to a clean, readable dark theme. Toggle on/off and auto-apply to dynamic content.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Toggle Dark Mode"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

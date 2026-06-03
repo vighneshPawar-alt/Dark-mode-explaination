@@ -1,0 +1,138 @@
+/* Modern minimal popup UI */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 300px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0f0f12;
+  color: #e8e8ec;
+}
+
+.popup {
+  padding: 18px 20px 16px;
+}
+
+.popup__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.popup__icon {
+  font-size: 28px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2a2a3a, #1a1a24);
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.popup__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.popup__subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #888;
+}
+
+.popup__toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.popup__status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  min-width: 28px;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.popup__status.is-on {
+  color: #7c9eff;
+}
+
+.popup__hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #666;
+}
+
+/* Toggle switch */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle__label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toggle__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #333;
+  border-radius: 999px;
+  transition: background 0.25s ease;
+  flex-shrink: 0;
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.toggle__input:checked + .toggle__track {
+  background: linear-gradient(135deg, #5b7fff, #4a6ae8);
+}
+
+.toggle__input:checked + .toggle__track .toggle__thumb {
+  transform: translateX(20px);
+}
+
+.toggle__input:focus-visible + .toggle__track {
+  outline: 2px solid #5b7fff;
+  outline-offset: 2px;
+}
